@@ -35,7 +35,12 @@ lib/v2.js         <- generates v2 from scratch (single column, ATS-first)
 lib/parity.js     <- fails the build if the three versions drift apart
 dist/             <- output: the latest set only
 dist/archive/     <- earlier sets, moved here by the build
+tools/reference/  <- the reference: Word PDFs of the current layout (never archived)
+tools/fitcheck.py <- one-page check without Word, measured against tools/reference/
 ```
+
+Working on another machine with Claude? `CLAUDE.md` says what changed on 2026-11-21
+and which résumé is the reference.
 
 ## What goes where in content.js
 
@@ -79,8 +84,10 @@ matching key in `links`.
 - **v2 is sized to fill one A4 page.** Adding a few lines pushes it to two. The
   build prints a warning if any pdf comes out over one page.
 - **No Word on this machine?** `python tools/fitcheck.py` simulates Word's line
-  wrapping and compares each layout's line count with the last Word-made PDFs
-  (`dist/*_2026-08-01.pdf`). Needs fontTools and PyMuPDF.
+  wrapping and compares each layout's line count with the reference PDFs in
+  `tools/reference/` (the 2026-11-21 set). Needs fontTools and PyMuPDF. Its numbers
+  still describe the 2026-08-01 layout, so it stops until it's recalibrated: see
+  `CLAUDE.md`.
 - **Send v1 as PDF, never as .docx.** Its content lives in floating text boxes,
   so a .docx text parser reads it as empty. The PDF extracts fine.
 

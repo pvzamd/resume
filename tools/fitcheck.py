@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """One-page check without Word: simulate Word's line wrapping for content.js and
-compare line totals per layout with the last Word-made PDFs (dist/*_2026-08-01.pdf).
+compare line totals per layout with the reference Word-made PDFs in tools/reference/.
+
+The numbers below are still the 2026-08-01 ones. The layout changed on 2026-11-21
+(website line, v2 margins, v3 spacing), so this stops until they're recalibrated
+against the 2026-11-21 reference set: see CLAUDE.md at the repo root.
 
     python tools/fitcheck.py [content.js]
 
@@ -22,7 +26,24 @@ import fitz
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-V3_PDF = ROOT / 'dist' / 'parvez_ahmed_3_2026-08-01.pdf'
+# The reference: Word-made PDFs of the current layout, one set, which the build never
+# moves (it only archives dist/). The numbers below must be measured on that set.
+REF = ROOT / 'tools' / 'reference'
+CALIBRATED_TO = '2026-08-01'  # date of the reference set the numbers below came from
+
+
+def ref_pdf(version):
+    found = sorted(REF.glob(f'parvez_ahmed_{version}_*.pdf'))
+    if len(found) != 1:
+        sys.exit(f'fitcheck: expected one v{version} PDF in tools/reference/, found {len(found)}.')
+    return found[0]
+
+
+V3_PDF = ref_pdf(3)
+if not V3_PDF.stem.endswith(CALIBRATED_TO):
+    sys.exit(f'fitcheck: its numbers are for the {CALIBRATED_TO} layout, but the reference in '
+             f'tools/reference/ is {V3_PDF.name}. Recalibrate MAIN, SIDE, BASELINE and SLACK '
+             'against the reference PDFs, then set CALIBRATED_TO (see CLAUDE.md).')
 
 # Line totals of the 2026-08-01 PDFs, which Word rendered on one page.
 # Estimated spare room beyond them (from page/text-box geometry): v1 main ~4 lines,
