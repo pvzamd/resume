@@ -8,3 +8,6 @@ career-feeds/
 
 # The personal website: its own git repo later, kept out of this one.
 personal-site/
+
+# Python bytecode (tools/calibrate.py imports tools/fitcheck.py)
+__pycache__/

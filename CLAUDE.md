@@ -2,7 +2,7 @@
 
 Parvez's résumé: one `content.js`, three layouts (v1, v2, v3), built to DOCX and PDF.
 `README.md` has the details. **If your memory disagrees with this file or the README,
-the repo is right: update your memory.** Last updated 2026-11-29.
+the repo is right: update your memory.** Last updated 2026-11-30.
 
 ## Which résumé is the reference
 
@@ -24,7 +24,7 @@ one set, and the build never moves it. They're one page each and match the curre
 | -------------- | ---------------------------------------- | --------------------------------------- |
 | Word           | yes                                      | no                                      |
 | Build          | `npm run build` (DOCX + PDF)             | `node build.js --no-pdf` (DOCX only)    |
-| One-page check | the build warns if a PDF runs over a page | `python tools/fitcheck.py`, once it's recalibrated (below) |
+| One-page check | the build warns if a PDF runs over a page | `python tools/fitcheck.py` (below) |
 
 Both push to the same GitHub repo. Commit or stash local work, then `git pull`, before
 starting. If `tools/fitcheck.py` conflicts, take the pulled version and redo your
@@ -61,36 +61,31 @@ Commits `e1aaa01`, `ce193f3` and `d9e8bbb`.
 - v1: not measured. Its sidebar had about no room on 2026-08-01, and it now starts a
   row lower, so don't lengthen the skills.
 
-## fitcheck.py needs recalibrating (office desktop)
+## fitcheck.py (office desktop)
 
-Its numbers (`MAIN`, `SIDE`, `BASELINE`, `SLACK`) are still the 2026-08-01 ones. Until
-they're redone it stops with a message instead of answering.
+Recalibrated on 2026-11-30 against the 2026-11-21 reference set (`CALIBRATED_TO`).
+On the current `content.js` it says FITS, with no ambiguous paragraphs.
 
-Pointing it at the new PDFs isn't enough. Its v2 width is now 24.8pt too narrow. It
-doesn't model the extra header line, v1's lower sidebar or v3's new spacing, and the
-content has changed since August, so its answers would be wrong.
+- **`MAIN`, `SIDE`, `BASELINE`** come from `python tools/calibrate.py`. It finds every
+  line break in `tools/reference/` and the widths at which fitcheck breaks in the same
+  place. v2 came out at 538.70–543.33pt, its old range plus about 25pt; the v1 and v3
+  ranges sit inside their 2026-08-01 ones.
+- **`SLACK`**, in lines beyond the baseline, from the room above: v1 main 3 (about
+  44pt above the footer band), v2 2, v3 main 1, v3 sidebar 3, v1 sidebar 0.
+- v3 project names are bold links, so they're measured in Century Gothic Bold, read
+  from the reference PDF.
 
-Redo it against `tools/reference/` and the current `content.js`:
-
-1. **`MAIN`, `SIDE`:** for each layout, find the range of text widths at which
-   `lines()` gives every paragraph the same line count as the reference PDF. Read the
-   line breaks with PyMuPDF, as in the 2026-10-30 calibration. v2 should land near its
-   old range plus 24.8pt. v1 and v3 widths shouldn't have moved, but check them.
-2. **`BASELINE`:** each layout's line totals in the reference PDFs.
-3. **`SLACK`:** lines that still fit beyond the baseline, from the room listed above.
-   v1 sidebar: 0.
-4. **Finish:** set `CALIBRATED_TO = '2026-11-21'`, then run it on the current
-   `content.js`. It should say FITS with no ambiguous paragraphs. Update the docstring,
-   then commit.
-
-Until then, on the office desktop, keep edits length-neutral (swap words, don't add
-lines) and leave the one-page check to a laptop build.
+"PROBABLY FITS" means over the baseline but inside the slack. That's fine for a
+DOCX on the office desktop, but confirm it with a laptop build before sending PDFs.
 
 ## When a layout changes again
 
 Do it on the laptop: build, check the PDFs, and replace the set in `tools/reference/`
-(see its README). Update the dates and the room numbers here, then recalibrate
-fitcheck on the office desktop.
+(see its README). Update the dates and the room numbers here. Then, on the office
+desktop, run `python tools/calibrate.py` on the `content.js` the new PDFs were made
+from. Paste its ranges and totals into `fitcheck.py`, review `SLACK` against the free
+space it prints, and set `CALIBRATED_TO`. Until that's done, fitcheck stops instead of
+answering: keep edits length-neutral (swap words, don't add lines).
 
 ## This repo is public
 
