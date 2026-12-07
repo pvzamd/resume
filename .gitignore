@@ -11,3 +11,6 @@ personal-site/
 
 # Python bytecode (tools/calibrate.py imports tools/fitcheck.py)
 __pycache__/
+
+# The birthday page for Suzy: its own repo (pvzamd/birthday-suzy-2026), kept out of this one.
+birthday-suzy-2026/
