@@ -35,9 +35,9 @@ const C = {
   },
 
   profile:
-    'Senior Software Engineer with nearly 5 years building web applications across fintech and enterprise platforms. ' +
-    "Lead development of Alice Blue's Next.js corporate website and TradeSchool, owning architecture, code review and releases. " +
-    'Strong in Vue 3, React and Next.js with Node.js backends, and focused on measurable gains in performance, SEO and reliability.',
+    'Senior Software Engineer with 5+ years building fintech and enterprise web products in Vue 3, React and Next.js, with Node.js backends. ' +
+    "Top contributor to Alice Blue's Rise mutual-fund platform; now lead the company's Next.js website and TradeSchool, owning architecture, code review and releases. " +
+    'Driven by measurable results: faster pages, stronger SEO, fewer production surprises.',
 
   jobs: [
     {
