@@ -35,7 +35,8 @@ change on top. PDFs for recruiters, and any new reference set, come from the lap
 Commits `e1aaa01`, `ce193f3` and `d9e8bbb`.
 
 1. **A website line in all three headers:** `contact.website` in `content.js`
-   (`parvez-ahmed-nud.pages.dev`), with its URL in `links`. To make room:
+   (`parvez-ahmed-nud.pages.dev`), with its URL in `links`. Since 2026-12-18 the line
+   reads "Notebook" (what the site calls itself), linked to that URL, not the bare domain. To make room:
    - **v1:** a website box under the GitHub one (no icon), and the SKILLS sidebar moved
      down one row.
    - **v2:** margins 0.3in all round (were 680 twips at the sides, 560 at top and

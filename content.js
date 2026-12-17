@@ -14,14 +14,15 @@ const C = {
     location: 'Bengaluru, Karnataka',
     linkedin: 'linkedin.com/in/amdpvz',
     github: 'github.com/pvzamd',
-    website: 'parvez-ahmed-nud.pages.dev',
+    // Shown as a word, not the URL: the Cloudflare subdomain ("-nud") reads oddly.
+    website: 'Notebook',
   },
 
   // hyperlink targets, reused from the existing versions
   links: {
     'linkedin.com/in/amdpvz': 'https://www.linkedin.com/in/amdpvz/',
     'github.com/pvzamd': 'https://github.com/pvzamd',
-    'parvez-ahmed-nud.pages.dev': 'https://parvez-ahmed-nud.pages.dev/',
+    'Notebook': 'https://parvez-ahmed-nud.pages.dev/',
     'amdpvz@gmail.com': 'mailto:amdpvz@gmail.com',
     'Alice Blue Financial Services': 'https://aliceblueonline.com/',
     'Rise': 'https://rise.aliceblueonline.com/',
